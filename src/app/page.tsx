@@ -1,107 +1,142 @@
-
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
+import { PrototypeLayout, QrIcon } from "../components/PrototypeLayout";
+
+type PinFeedback =
+  | {
+      type: "error" | "info";
+      message: string;
+    }
+  | null;
 
 export default function Home() {
   const router = useRouter();
   const [pin, setPin] = useState("");
+  const [pinFeedback, setPinFeedback] = useState<PinFeedback>(null);
 
-  const handleLogin = () => {
+  const handleLogin = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
     if (pin.length !== 6) {
-      alert("Masukkan PIN 6 digit.");
+      setPinFeedback({
+        type: "error",
+        message: "Masukkan 6 digit angka untuk mencoba simulasi masuk.",
+      });
       return;
     }
 
-    alert("Login ini masih berupa simulasi.");
+    setPinFeedback({
+      type: "info",
+      message:
+        "Login ini hanya simulasi dan tidak memverifikasi akun nyata. Gunakan tombol Buka QRIS di atas untuk langsung mencoba pemindai.",
+    });
   };
 
   return (
-    <main className="relative flex min-h-screen flex-col bg-white px-6 text-gray-900">
-
-      {/* Bantuan */}
-      <div className="flex justify-end pt-12">
-        <button className="flex items-center gap-2 text-lg text-sky-600">
-          <span className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-sky-600 font-bold">
-            ?
-          </span>
-          Bantuan
-        </button>
-      </div>
-
-      {/* Logo SeaBank */}
-      <div className="mt-14 flex justify-center">
-        <div className="flex items-center gap-3">
-          <div className="flex h-20 w-20 items-center justify-center rounded-full border-[5px] border-orange-600 text-5xl font-bold text-orange-600">
-            S
-          </div>
-
-          <h1 className="text-5xl font-bold tracking-tight text-orange-600">
-            SeaBank
-          </h1>
-        </div>
-      </div>
-
-      {/* Sambutan */}
-      <div className="mt-24 text-center">
-        <h2 className="text-2xl font-semibold">
+    <PrototypeLayout>
+      <section className="text-center">
+        <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">
           Selamat Datang Kembali
-        </h2>
+        </h1>
+        <p className="mt-1 text-sm text-gray-700">
+          Pilih Buka QRIS untuk membuka pemindai simulasi secara langsung.
+        </p>
+      </section>
+
+      {/* Akses QRIS utama tanpa login */}
+      <section
+        aria-labelledby="quick-qris-title"
+        className="mt-4 rounded-2xl border-2 border-sky-700 bg-sky-50/70 p-4"
+      >
+        <div className="flex items-center justify-between gap-2">
+          <h2 id="quick-qris-title" className="text-sm font-bold text-sky-900">
+            Akses Cepat QRIS
+          </h2>
+          <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-sky-800">
+            Tanpa perlu login
+          </span>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => router.push("/qris")}
+          className="mt-3 flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-xl bg-sky-700 px-4 py-3.5 text-base font-semibold text-white transition-colors hover:bg-sky-800 active:bg-sky-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700"
+        >
+          <QrIcon className="h-5 w-5" />
+          <span>Buka QRIS</span>
+        </button>
+
+        <p className="mt-2 text-center text-xs font-medium text-gray-700">
+          Tanpa perlu login atau memasukkan PIN.
+        </p>
+      </section>
+
+      <div className="my-4 flex items-center gap-3" aria-hidden="true">
+        <div className="h-px flex-1 bg-gray-200" />
+        <span className="text-xs font-medium text-gray-600">
+          atau lihat konteks form PIN
+        </span>
+        <div className="h-px flex-1 bg-gray-200" />
       </div>
 
-      {/* Input PIN */}
-      <div className="mt-36 flex flex-col items-center">
-        <p className="mb-5 text-xl text-gray-500">
-          Masukkan PIN kamu
+      {/* Form PIN sebagai konteks visual */}
+      <form
+        onSubmit={handleLogin}
+        noValidate
+        className="mb-4 rounded-2xl border border-gray-200 bg-white p-4"
+      >
+        <label
+          htmlFor="pin-input"
+          className="block text-sm font-semibold text-gray-800"
+        >
+          PIN Simulasi (6 digit)
+        </label>
+        <p id="pin-help" className="mt-1 text-xs text-gray-600">
+          Hanya konteks tampilan. Jangan masukkan PIN perbankan asli.
         </p>
 
         <input
+          id="pin-input"
           type="password"
           inputMode="numeric"
+          autoComplete="off"
           maxLength={6}
           value={pin}
-          onChange={(e) =>
-            setPin(e.target.value.replace(/\D/g, ""))
-          }
+          aria-describedby="pin-help"
+          onChange={(e) => {
+            setPin(e.target.value.replace(/\D/g, ""));
+            if (pinFeedback) {
+              setPinFeedback(null);
+            }
+          }}
           placeholder="● ● ● ● ● ●"
-          className="w-full max-w-xs border-b-2 border-gray-200 bg-transparent py-3 text-center text-2xl tracking-[0.5em] outline-none focus:border-sky-500"
+          className="mt-3 w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-center text-xl tracking-[0.45em] text-gray-900 placeholder:text-gray-500 focus:border-sky-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700"
         />
 
         <button
-          onClick={handleLogin}
-          className="mt-8 w-full max-w-xs rounded-xl bg-orange-600 py-3 font-semibold text-white"
+          type="submit"
+          className="mt-3 min-h-[48px] w-full rounded-xl bg-orange-700 px-4 py-3 text-base font-semibold text-white transition-colors hover:bg-orange-800 active:bg-orange-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700"
         >
-          Masuk
+          Masuk (Simulasi)
         </button>
 
-        {/* Akses QRIS tanpa login */}
-        <button
-          onClick={() => router.push("/qris")}
-          className="mt-8 flex w-full max-w-xs items-center justify-center gap-3 rounded-xl border-2 border-sky-600 py-4 font-semibold text-sky-600 hover:bg-sky-50"
-        >
-          <span className="text-2xl">▦</span>
-          Buka QRIS
-        </button>
-
-        <p className="mt-3 text-center text-xs text-gray-400">
-          Akses scanner QRIS tanpa perlu login.
-        </p>
-      </div>
-
-      {/* Menu bawah */}
-      <div className="mt-auto flex items-center justify-center gap-12 pb-12 pt-16">
-        <button className="text-lg text-sky-600">
-          Ganti Akun
-        </button>
-
-        <div className="h-8 w-px bg-gray-200" />
-
-        <button className="text-lg text-sky-600">
-          Lupa PIN?
-        </button>
-      </div>
-
-    </main>
+        <div aria-live="polite" className="mt-3">
+          {pinFeedback ? (
+            <p
+              role={pinFeedback.type === "error" ? "alert" : "status"}
+              className={
+                pinFeedback.type === "error"
+                  ? "rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-800"
+                  : "rounded-xl border border-sky-200 bg-sky-50 px-3 py-2 text-xs font-medium text-sky-900"
+              }
+            >
+              {pinFeedback.message}
+            </p>
+          ) : null}
+        </div>
+      </form>
+    </PrototypeLayout>
   );
 }

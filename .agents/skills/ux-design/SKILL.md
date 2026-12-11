@@ -32,6 +32,7 @@ Penelitian awal melibatkan tiga responden. Perlakukan hasilnya sebagai temuan ek
 Target umum adalah pengguna aplikasi perbankan digital yang pernah atau ingin menggunakan pembayaran QRIS.
 
 Kebutuhan utama:
+
 - Menemukan akses QRIS pada halaman masuk.
 - Membuka antarmuka pemindai tanpa memasukkan PIN atau login pada prototipe.
 - Memahami tindakan yang perlu dilakukan.
@@ -57,6 +58,7 @@ Jangan menambahkan autentikasi, pembayaran, atau integrasi bank sungguhan karena
 ## 6. Panduan Antarmuka
 
 ### Halaman Masuk
+
 - Tampilkan identitas visual prototipe secara konsisten.
 - Tempatkan tombol “Buka QRIS” pada posisi yang mudah ditemukan.
 - Elemen PIN dapat ditampilkan sebagai konteks visual, tetapi tidak boleh menghalangi akses QRIS pada prototipe.
@@ -64,16 +66,19 @@ Jangan menambahkan autentikasi, pembayaran, atau integrasi bank sungguhan karena
 - Hindari penggunaan identitas visual yang menyiratkan afiliasi resmi dengan SeaBank.
 
 ### Halaman Pemindai
+
 - Jelaskan bahwa area pemindai merupakan simulasi, bukan kamera aktif.
 - Sediakan instruksi dan tombol simulasi yang jelas.
 - Setelah simulasi, tampilkan contoh informasi merchant dan nominal.
 
 ### Halaman Hasil
+
 - Sajikan ringkasan data contoh dengan jelas.
 - Beri keterangan yang terlihat bahwa hasil merupakan simulasi.
 - Jangan menimbulkan kesan bahwa uang benar-benar telah berpindah.
 
 ### Navigasi
+
 - Pastikan pengguna dapat kembali ke halaman masuk.
 - Jangan tampilkan tombol atau tautan yang terlihat aktif tetapi tidak memiliki fungsi.
 - Berikan indikator interaksi dan fokus yang terlihat.
@@ -92,12 +97,14 @@ Jangan menambahkan autentikasi, pembayaran, atau integrasi bank sungguhan karena
 ## 8. Panduan Implementasi
 
 Sebelum mengubah kode:
+
 1. Baca README.md untuk memahami PRD dan batasan produk.
 2. Periksa struktur proyek dan teknologi yang digunakan.
 3. Identifikasi halaman atau komponen yang terdampak.
 4. Pastikan perubahan sesuai kebutuhan dalam PRD.
 
 Saat mengimplementasikan:
+
 - Gunakan kembali komponen yang sudah ada jika sesuai.
 - Pertahankan konsistensi desain antarhalaman.
 - Hindari dependensi baru jika teknologi yang tersedia sudah mencukupi.
@@ -106,6 +113,7 @@ Saat mengimplementasikan:
 - Jangan mengaktifkan kamera atau layanan pembayaran sungguhan tanpa perubahan ruang lingkup dan persetujuan yang jelas.
 
 Setelah mengimplementasikan:
+
 - Jalankan build dan pemeriksaan kode yang tersedia.
 - Uji alur halaman masuk, akses pemindai, simulasi pemindaian, hasil, dan navigasi kembali.
 - Periksa tampilan pada layar ponsel dan desktop.
@@ -130,6 +138,7 @@ Checklist ini merupakan pemeriksaan desain dan fungsional dasar, bukan pengganti
 ## 10. Batasan dan Larangan
 
 Jangan:
+
 - Mengubah fokus masalah dari halaman masuk ke halaman beranda setelah login.
 - Mengarang hasil wawancara, kutipan, metrik, atau hasil pengujian.
 - Menganggap tiga responden mewakili seluruh pengguna.
@@ -141,6 +150,7 @@ Jangan:
 ## 11. Format Pelaporan Perubahan
 
 Untuk setiap perubahan UX atau implementasi penting, catat:
+
 - **Perubahan:** apa yang diubah.
 - **Alasan UX:** kebutuhan atau masalah yang dituju.
 - **Bagian terdampak:** halaman, komponen, atau file.

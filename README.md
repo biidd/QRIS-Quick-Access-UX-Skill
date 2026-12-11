@@ -2,7 +2,7 @@
 
 **Jenis Proyek:** PRD + UX Skill  
 **Produk:** Prototipe Aplikasi Web  
-**Status:** Source code dasar telah disalin; tahap pemeriksaan dan penerapan UX Skill  
+**Status:** Implementasi UX Skill selesai; build dan lint berhasil (belum di-deploy)  
 **Framework:** Next.js  
 **Bahasa Pemrograman:** TypeScript  
 **Styling:** Tailwind CSS
@@ -81,14 +81,14 @@ Penelitian awal melibatkan tiga responden. Pengalaman mereka tidak dianggap mewa
 ## 10. Alur Utama Pengguna
 
 1. Pengguna membuka QRIS Quick Access.
-2. Aplikasi menampilkan halaman masuk.
-3. Pengguna memilih tombol Buka QRIS.
-4. Aplikasi langsung membuka prototipe pemindai QRIS tanpa login atau memasukkan PIN.
-5. Pengguna memilih tombol Simulasikan Pemindaian.
-6. Aplikasi menampilkan contoh informasi merchant dan nominal QRIS.
-7. Pengguna memilih tombol Lanjutkan.
-8. Aplikasi menampilkan halaman hasil simulasi.
-9. Pengguna dapat kembali ke halaman masuk.
+2. Aplikasi menampilkan halaman masuk dengan identitas prototipe **QRIS Quick Access** dan blok **Akses Cepat QRIS**.
+3. Pengguna memilih tombol **Buka QRIS** (tanpa perlu login atau memasukkan PIN).
+4. Aplikasi langsung membuka halaman **Simulasi Pemindai QRIS** (`/qris`) dengan keterangan bahwa kamera perangkat nonaktif.
+5. Pengguna memilih tombol **Simulasikan Pemindaian**.
+6. Aplikasi menampilkan **Informasi QRIS** berpenanda **Data Contoh (Simulasi)** (contoh merchant dan nominal pembayaran), disertai opsi **Simulasikan Ulang**.
+7. Pengguna memilih tombol **Lanjutkan ke Ringkasan Simulasi**.
+8. Aplikasi menampilkan halaman hasil (`/result`) berisi **Ringkasan Simulasi**, status **Berhasil (Simulasi)**, dan keterangan bahwa tidak ada transaksi sungguhan.
+9. Pengguna dapat kembali ke halaman pemindai melalui tombol **Pemindai** pada header atau kembali ke halaman masuk melalui tombol **Kembali ke Halaman Masuk**.
 
 ## 11. Ruang Lingkup
 
@@ -143,13 +143,22 @@ Pemindai dan hasil transaksi dalam aplikasi ini hanya berupa simulasi. Prototipe
 
 ## 15. Status Proyek
 
-Repository ini merupakan implementasi kedua dari QRIS Quick Access dengan pendekatan PRD + UX Skill. Pada tahap awal, repository disiapkan untuk memuat dokumen PRD, panduan UX Skill, instruksi agent, source code aplikasi pada direktori utama repository, dan hasil deployment.
+Repository ini merupakan implementasi kedua dari QRIS Quick Access dengan pendekatan PRD + UX Skill (mengacu pada dokumen PRD ini, panduan UX pada `.agents/skills/ux-design/SKILL.md`, aturan implementasi pada `AGENTS.md`, dan riwayat perubahan pada `changelog.md`).
 
 - **Repository PRD Only:** https://github.com/biidd/PRD-Only
 - **Repository PRD + UX Skill:** https://github.com/biidd/QRIS-Quick-Access-UX-Skill
-- **URL Prototipe:** Belum tersedia untuk repository ini; deployment akan dilakukan setelah pemeriksaan build dan penerapan UX Skill.
+- **URL Prototipe:** Belum tersedia untuk repository ini; deployment belum dilakukan.
 
-Source code dasar dari repository PRD Only telah disalin ke repository ini. Build, deployment, dan pengujian repository kedua belum dikonfirmasi dan akan dilakukan setelah penyesuaian UX.
+Penerapan perbaikan UX Skill pada source code repository ini telah selesai dilakukan, dan pemeriksaan `npm run build` serta `npm run lint` pada lingkungan lokal telah berhasil. Repository ini belum di-deploy, sehingga pengujian pasca-deployment masih belum dilakukan.
+
+### Ringkasan Fitur Implementasi Terbaru
+
+- **Identitas prototipe QRIS Quick Access:** Seluruh halaman menampilkan header, lencana `Mode Simulasi`, banner informasi, metadata berbahasa Indonesia, serta footer yang menegaskan bahwa prototipe merupakan studi kasus UX dan bukan aplikasi resmi SeaBank.
+- **Akses QRIS tanpa PIN:** Halaman masuk (`/`) menampilkan blok **Akses Cepat QRIS** dengan tombol **Buka QRIS** dan keterangan **"Tanpa perlu login"** agar pengguna dapat membuka pemindai langsung tanpa PIN, sementara form PIN tampil sebagai konteks visual dengan umpan balik inline (`aria-live="polite"`).
+- **Pemindaian QRIS simulasi tanpa kamera:** Halaman pemindai (`/qris`) menegaskan status **Kamera Nonaktif** dan bahwa pemindaian hanya simulasi tanpa mengakses kamera perangkat.
+- **Ringkasan pembayaran simulasi:** Setelah pemindaian disimulasikan, kartu **Informasi QRIS** pada `/qris` dan **Ringkasan Simulasi** pada `/result` menampilkan penanda **Data Contoh (Simulasi)**, penonjolan nominal (`Rp25.000`), nama merchant (`Contoh Merchant`), dan metode (`QRIS (Simulasi)`).
+- **Simulasikan Ulang:** Halaman `/qris` menyediakan tombol sekunder **Simulasikan Ulang** untuk mengembalikan area pemindai ke kondisi awal sebelum simulasi.
+- **Informasi bahwa tidak ada transaksi sungguhan:** Seluruh halaman memuat keterangan simulasi, dan halaman `/result` menampilkan status **Berhasil (Simulasi)** beserta kotak peringatan bahwa tidak ada pembayaran, transfer, atau pemindahan dana sungguhan.
 
 ### Batasan Implementasi
 
@@ -159,19 +168,32 @@ Source code dasar dari repository PRD Only telah disalin ke repository ini. Buil
 - Prototipe tidak terhubung dengan SeaBank, rekening bank, maupun sistem pembayaran QRIS sungguhan.
 - Status berhasil pada halaman hasil hanya menunjukkan hasil simulasi, bukan bukti pembayaran.
 
+## 16. Pemeriksaan dan Pengujian Lokal
 
+Pengujian pada bagian ini berlaku khusus untuk implementasi lokal repository **PRD + UX Skill** sebelum deployment, terpisah dari pengujian versi ter-deploy pada repository **PRD Only** (`https://github.com/biidd/PRD-Only`). Repository **PRD + UX Skill** ini belum di-deploy.
 
-## 16. Pengujian Fungsional Dasar
+### Pemeriksaan Teknis yang Sudah Dilakukan
 
-Pengujian fungsional dasar dilakukan pada prototipe yang telah di-deploy untuk memeriksa alur utama pengguna. Pengujian ini didasarkan pada pemeriksaan langsung terhadap antarmuka dan interaksi prototipe.
+- **Build (`npm run build`):** Berhasil — kompilasi produksi Next.js dan pemeriksaan TypeScript selesai tanpa error pada build lokal untuk rute `/`, `/_not-found`, `/qris`, dan `/result`.
+- **Lint (`npm run lint`):** Berhasil — pemeriksaan ESLint selesai tanpa error maupun peringatan.
+- **Navigasi keyboard (pemeriksaan lokal):** Berhasil — seluruh kontrol interaktif utama dapat dijangkau menggunakan keyboard dengan indikator fokus `:focus-visible`.
+
+### Pengujian Fungsional Lokal (8 Skenario)
 
 | ID | Skenario Pengujian | Hasil yang Diharapkan | Hasil Pengujian | Status |
 |---|---|---|---|---|
-| TC-01 | Membuka halaman aplikasi | Halaman masuk tampil normal. | Halaman masuk tampil normal. | Berhasil |
-| TC-02 | Memilih tombol Buka QRIS tanpa memasukkan PIN | Halaman pemindai QRIS terbuka langsung tanpa login. | Halaman pemindai terbuka langsung tanpa login. | Berhasil |
-| TC-03 | Menjalankan simulasi pemindaian | Informasi contoh merchant dan nominal ditampilkan. | Informasi contoh merchant dan nominal ditampilkan. | Berhasil |
-| TC-04 | Memilih tombol Lanjutkan | Halaman hasil simulasi ditampilkan. | Halaman hasil simulasi ditampilkan. | Berhasil |
-| TC-05 | Memeriksa informasi hasil transaksi | Halaman hasil menjelaskan bahwa transaksi hanya simulasi. | Keterangan simulasi ditampilkan. | Berhasil |
-| TC-06 | Kembali ke halaman masuk | Pengguna dapat kembali ke halaman masuk. | Halaman masuk berhasil dibuka kembali. | Berhasil |
+| TC-01 | Membuka halaman masuk (`/`) | Halaman masuk tampil dengan identitas `QRIS Quick Access`, keterangan bukan aplikasi resmi SeaBank, dan tombol `Buka QRIS` terlihat tanpa login. | Sesuai yang diharapkan pada pemeriksaan lokal. | Berhasil |
+| TC-02 | Menguji form PIN simulasi pada halaman masuk | Form PIN memberikan umpan balik inline (`aria-live="polite"`) tanpa `alert()` dan tidak menghalangi akses QRIS. | Sesuai yang diharapkan pada pemeriksaan lokal. | Berhasil |
+| TC-03 | Memilih tombol `Buka QRIS` tanpa memasukkan PIN | Halaman **Simulasi Pemindai QRIS** (`/qris`) terbuka langsung dengan status **Kamera Nonaktif**. | Sesuai yang diharapkan pada pemeriksaan lokal. | Berhasil |
+| TC-04 | Memilih tombol `Simulasikan Pemindaian` | Status berubah menjadi `QRIS Simulasi Ditemukan` dan kartu `Informasi QRIS` berpenanda `Data Contoh (Simulasi)` menampilkan merchant dan nominal contoh. | Sesuai yang diharapkan pada pemeriksaan lokal. | Berhasil |
+| TC-05 | Memilih tombol `Simulasikan Ulang` pada `/qris` | Area pemindai kembali ke kondisi awal sebelum simulasi. | Sesuai yang diharapkan pada pemeriksaan lokal. | Berhasil |
+| TC-06 | Memilih tombol `Lanjutkan ke Ringkasan Simulasi` | Halaman hasil (`/result`) menampilkan kartu `Ringkasan Simulasi` dengan status `Berhasil (Simulasi)`. | Sesuai yang diharapkan pada pemeriksaan lokal. | Berhasil |
+| TC-07 | Memeriksa keterangan transaksi simulasi pada halaman hasil | Penjelasan bahwa tidak ada pembayaran, transfer, atau pemindahan dana sungguhan terlihat jelas. | Sesuai yang diharapkan pada pemeriksaan lokal. | Berhasil |
+| TC-08 | Menguji navigasi kembali antarhalaman | Tombol `Kembali` (`/qris` ke `/`), `Pemindai` (`/result` ke `/qris`), dan `Kembali ke Halaman Masuk` (`/result` ke `/`) berfungsi sesuai tujuan. | Sesuai yang diharapkan pada pemeriksaan lokal. | Berhasil |
 
-Seluruh enam skenario pengujian fungsional dasar yang dicantumkan di atas berhasil berdasarkan pemeriksaan prototipe oleh pengembang. Hasil ini menunjukkan bahwa alur utama yang direncanakan pada prototipe dapat dijalankan. Pengujian ini belum mencakup evaluasi usability formal, pengujian keamanan, pemindaian kamera sungguhan, maupun transaksi QRIS sebenarnya.
+### Pengujian yang Belum Dikonfirmasi
+
+- **Responsivitas layar ponsel kecil (`360px`–`390px`):** Belum dikonfirmasi melalui pengujian langsung pada perangkat fisik atau peramban.
+- **Pengujian *screen reader*:** Belum dikonfirmasi melalui pengujian langsung menggunakan perangkat lunak pembaca layar.
+- **Pengujian pasca-deployment:** Belum dikonfirmasi karena repository ini belum di-deploy.
+- **Cakupan di luar pengujian dasar:** Evaluasi usability formal, audit aksesibilitas menyeluruh, pemindaian kamera sungguhan, dan transaksi QRIS sebenarnya belum dilakukan / berada di luar ruang lingkup.

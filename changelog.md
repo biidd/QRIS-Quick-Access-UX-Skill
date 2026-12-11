@@ -18,3 +18,14 @@ Seluruh perubahan penting pada proyek QRIS Quick Access versi PRD + UX Skill dic
 - Menyalin aset SVG publik yang digunakan oleh proyek.
 - Mempertahankan alur utama prototipe sebagai dasar penerapan UX Skill.
 - Build, deployment, dan pengujian repository ini belum dinyatakan berhasil dan masih perlu dilakukan.
+
+
+## 0.3.0 - Penerapan Perbaikan UX Skill
+
+- Menambahkan komponen bersama `PrototypeLayout` (`src/components/PrototypeLayout.tsx`) dan `SimulationSummaryCard` (`src/components/SimulationSummaryCard.tsx`) untuk menjaga konsistensi tata letak mobile-first, identitas `QRIS Quick Access`, penanda prototipe studi kasus UX (bukan aplikasi resmi SeaBank), serta keterangan simulasi antarhalaman.
+- Memperbarui halaman masuk (`src/app/page.tsx`): memadatkan jarak vertikal untuk layar ponsel kecil, menonjolkan kartu dan tombol `Buka QRIS` dengan keterangan `"Tanpa perlu login"`, menghapus tombol tanpa fungsi (`Bantuan`, `Ganti Akun`, `Lupa PIN?`), mengganti `alert()` dengan umpan balik inline `aria-live="polite"`, serta menambahkan `<label htmlFor="pin-input">` yang terstruktur pada konteks form PIN.
+- Memperbarui halaman pemindai (`src/app/qris/page.tsx`): menegaskan bahwa pemindaian bersifat simulasi dengan kamera nonaktif, memperjelas instruksi penggunaan, menambahkan status `aria-live="polite"`, menampilkan kartu data contoh merchant dan nominal yang lebih menonjol, memperjelas label tombol menjadi `"Lanjutkan ke Ringkasan Simulasi"`, serta menambahkan tombol `"Simulasikan Ulang"`.
+- Memperbarui halaman hasil (`src/app/result/page.tsx`): mengubah judul kartu menjadi `"Ringkasan Simulasi"`, memperjelas status `"Berhasil (Simulasi)"` beserta kotak peringatan simulasi, menyamakan tampilan merchant dan nominal dengan halaman QRIS, serta memperjelas tombol navigasi kembali (`"Pemindai"` dan `"Kembali ke Halaman Masuk"`).
+- Memperbarui `src/app/globals.css` dan `src/app/layout.tsx`: menghapus override dark mode bawaan template dan font fallback `Arial`, menambahkan gaya `:focus-visible`, mengatur `lang="id"`, serta memperbarui metadata halaman ke bahasa Indonesia.
+- Menjalankan verifikasi `npm run build` (berhasil membuat build produksi statis untuk `/`, `/_not-found`, `/qris`, `/result`; pada lingkungan sandbox tanpa akses jaringan, pengunduhan Google Fonts memerlukan akses jaringan) dan `npm run lint` (berhasil tanpa error).
+- Keterbatasan: belum dilakukan deployment, pengujian interaktif langsung pada peramban ponsel fisik `360px`–`390px`, maupun usability testing formal atau audit aksesibilitas menyeluruh.
