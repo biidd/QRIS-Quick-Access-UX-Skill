@@ -29,3 +29,11 @@ Seluruh perubahan penting pada proyek QRIS Quick Access versi PRD + UX Skill dic
 - Memperbarui `src/app/globals.css` dan `src/app/layout.tsx`: menghapus override dark mode bawaan template dan font fallback `Arial`, menambahkan gaya `:focus-visible`, mengatur `lang="id"`, serta memperbarui metadata halaman ke bahasa Indonesia.
 - Menjalankan verifikasi `npm run build` (berhasil membuat build produksi statis untuk `/`, `/_not-found`, `/qris`, `/result`; pada lingkungan sandbox tanpa akses jaringan, pengunduhan Google Fonts memerlukan akses jaringan) dan `npm run lint` (berhasil tanpa error).
 - Keterbatasan: belum dilakukan deployment, pengujian interaktif langsung pada peramban ponsel fisik `360px`–`390px`, maupun usability testing formal atau audit aksesibilitas menyeluruh.
+
+
+## 0.4.0 - Deployment dan Pembaruan Dokumentasi (11 Desember 2026)
+
+- Deployment aplikasi prototipe QRIS Quick Access (PRD + UX Skill) berhasil pada URL `https://qris-quick-access-ux-skill.vercel.app/`.
+- Pengujian fungsional pada website online berhasil dijalankan untuk seluruh alur utama prototipe.
+- Pemeriksaan responsivitas tampilan mobile pada ukuran `360 × 640 px` berhasil dengan ketiga halaman (`/`, `/qris`, `/result`) tampil dengan baik.
+- Memperbarui dokumentasi proyek pada `README.md` dan `changelog.md` untuk mencantumkan status selesai dan ter-deploy, URL deployment, hasil pengujian lokal dan online, serta keterbatasan yang masih ada (belum menggunakan kamera sungguhan, belum terintegrasi dengan SeaBank, tidak memproses pembayaran nyata, serta pengujian *screen reader* dan usability formal belum dilakukan).

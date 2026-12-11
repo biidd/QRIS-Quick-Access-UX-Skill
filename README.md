@@ -2,7 +2,7 @@
 
 **Jenis Proyek:** PRD + UX Skill  
 **Produk:** Prototipe Aplikasi Web  
-**Status:** Implementasi UX Skill selesai; build dan lint berhasil (belum di-deploy)  
+**Status:** Selesai dikembangkan dan berhasil di-deploy  
 **Framework:** Next.js  
 **Bahasa Pemrograman:** TypeScript  
 **Styling:** Tailwind CSS
@@ -147,9 +147,9 @@ Repository ini merupakan implementasi kedua dari QRIS Quick Access dengan pendek
 
 - **Repository PRD Only:** https://github.com/biidd/PRD-Only
 - **Repository PRD + UX Skill:** https://github.com/biidd/QRIS-Quick-Access-UX-Skill
-- **URL Prototipe:** Belum tersedia untuk repository ini; deployment belum dilakukan.
+- **URL Prototipe (Deployment):** https://qris-quick-access-ux-skill.vercel.app/
 
-Penerapan perbaikan UX Skill pada source code repository ini telah selesai dilakukan, dan pemeriksaan `npm run build` serta `npm run lint` pada lingkungan lokal telah berhasil. Repository ini belum di-deploy, sehingga pengujian pasca-deployment masih belum dilakukan.
+Proyek QRIS Quick Access (PRD + UX Skill) telah selesai dikembangkan dan berhasil di-deploy pada Vercel. Penerapan perbaikan UX Skill, pemeriksaan `npm run build` dan `npm run lint`, pengujian fungsional lokal (8 skenario), pengujian alur utama pada website online, pemeriksaan responsivitas mobile `360 × 640 px`, serta pengujian navigasi keyboard telah dilakukan.
 
 ### Ringkasan Fitur Implementasi Terbaru
 
@@ -163,20 +163,23 @@ Penerapan perbaikan UX Skill pada source code repository ini telah selesai dilak
 ### Batasan Implementasi
 
 - Tombol akses QRIS dapat membuka halaman pemindai tanpa memasukkan PIN atau login.
-- Pemindaian QRIS masih berupa simulasi dan belum menggunakan kamera perangkat.
+- Pemindaian QRIS masih berupa simulasi dan belum menggunakan kamera perangkat sungguhan.
 - Informasi merchant, nominal, dan hasil transaksi merupakan data contoh.
-- Prototipe tidak terhubung dengan SeaBank, rekening bank, maupun sistem pembayaran QRIS sungguhan.
-- Status berhasil pada halaman hasil hanya menunjukkan hasil simulasi, bukan bukti pembayaran.
+- Prototipe belum terhubung dan belum terintegrasi dengan SeaBank, rekening bank, maupun sistem pembayaran QRIS sungguhan.
+- Tidak ada pemrosesan pembayaran nyata; status berhasil pada halaman hasil hanya menunjukkan hasil simulasi, bukan bukti pembayaran.
 
-## 16. Pemeriksaan dan Pengujian Lokal
+## 16. Pemeriksaan dan Pengujian
 
-Pengujian pada bagian ini berlaku khusus untuk implementasi lokal repository **PRD + UX Skill** sebelum deployment, terpisah dari pengujian versi ter-deploy pada repository **PRD Only** (`https://github.com/biidd/PRD-Only`). Repository **PRD + UX Skill** ini belum di-deploy.
+Pengujian pada bagian ini mencakup pemeriksaan pada lingkungan lokal serta pengujian pada deployment repository **PRD + UX Skill** (`https://qris-quick-access-ux-skill.vercel.app/`), terpisah dari pengujian repository **PRD Only** (`https://github.com/biidd/PRD-Only`).
 
-### Pemeriksaan Teknis yang Sudah Dilakukan
+### Ringkasan Hasil Pemeriksaan dan Pengujian
 
-- **Build (`npm run build`):** Berhasil — kompilasi produksi Next.js dan pemeriksaan TypeScript selesai tanpa error pada build lokal untuk rute `/`, `/_not-found`, `/qris`, dan `/result`.
+- **Build (`npm run build`):** Berhasil — kompilasi produksi Next.js dan pemeriksaan TypeScript selesai tanpa error untuk rute `/`, `/_not-found`, `/qris`, dan `/result`.
 - **Lint (`npm run lint`):** Berhasil — pemeriksaan ESLint selesai tanpa error maupun peringatan.
-- **Navigasi keyboard (pemeriksaan lokal):** Berhasil — seluruh kontrol interaktif utama dapat dijangkau menggunakan keyboard dengan indikator fokus `:focus-visible`.
+- **Pengujian fungsional lokal:** 8 skenario berhasil (`TC-01` s.d. `TC-08`).
+- **Pengujian fungsional pada deployment:** Seluruh alur utama berhasil pada website online (`https://qris-quick-access-ux-skill.vercel.app/`).
+- **Pemeriksaan responsivitas mobile (`360 × 640 px`):** Ketiga halaman (`/`, `/qris`, `/result`) tampil dengan baik tanpa elemen utama yang terpotong.
+- **Pengujian navigasi keyboard:** Berhasil — elemen interaktif dapat dijangkau secara berurutan menggunakan keyboard dengan indikator fokus `:focus-visible`.
 
 ### Pengujian Fungsional Lokal (8 Skenario)
 
@@ -191,9 +194,8 @@ Pengujian pada bagian ini berlaku khusus untuk implementasi lokal repository **P
 | TC-07 | Memeriksa keterangan transaksi simulasi pada halaman hasil | Penjelasan bahwa tidak ada pembayaran, transfer, atau pemindahan dana sungguhan terlihat jelas. | Sesuai yang diharapkan pada pemeriksaan lokal. | Berhasil |
 | TC-08 | Menguji navigasi kembali antarhalaman | Tombol `Kembali` (`/qris` ke `/`), `Pemindai` (`/result` ke `/qris`), dan `Kembali ke Halaman Masuk` (`/result` ke `/`) berfungsi sesuai tujuan. | Sesuai yang diharapkan pada pemeriksaan lokal. | Berhasil |
 
-### Pengujian yang Belum Dikonfirmasi
+### Keterbatasan dan Pengujian yang Belum Dilakukan
 
-- **Responsivitas layar ponsel kecil (`360px`–`390px`):** Belum dikonfirmasi melalui pengujian langsung pada perangkat fisik atau peramban.
-- **Pengujian *screen reader*:** Belum dikonfirmasi melalui pengujian langsung menggunakan perangkat lunak pembaca layar.
-- **Pengujian pasca-deployment:** Belum dikonfirmasi karena repository ini belum di-deploy.
-- **Cakupan di luar pengujian dasar:** Evaluasi usability formal, audit aksesibilitas menyeluruh, pemindaian kamera sungguhan, dan transaksi QRIS sebenarnya belum dilakukan / berada di luar ruang lingkup.
+- **Keterbatasan fungsional:** Prototipe belum menggunakan kamera sungguhan, belum terintegrasi dengan SeaBank, dan tidak memproses pembayaran nyata.
+- **Pengujian *screen reader*:** Belum dilakukan.
+- **Evaluasi usability formal:** Belum dilakukan.
