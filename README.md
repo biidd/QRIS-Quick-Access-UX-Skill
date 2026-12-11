@@ -2,7 +2,7 @@
 
 **Jenis Proyek:** PRD + UX Skill  
 **Produk:** Prototipe Aplikasi Web  
-**Status:** Tahap persiapan implementasi PRD + UX Skill  
+**Status:** Source code dasar telah disalin; tahap pemeriksaan dan penerapan UX Skill  
 **Framework:** Next.js  
 **Bahasa Pemrograman:** TypeScript  
 **Styling:** Tailwind CSS
@@ -143,13 +143,13 @@ Pemindai dan hasil transaksi dalam aplikasi ini hanya berupa simulasi. Prototipe
 
 ## 15. Status Proyek
 
-Repository ini merupakan implementasi kedua dari QRIS Quick Access dengan pendekatan PRD + UX Skill. Pada tahap awal, repository disiapkan untuk memuat dokumen PRD, panduan UX Skill, instruksi agent, source code aplikasi pada direktori `apps/web`, dan hasil deployment.
+Repository ini merupakan implementasi kedua dari QRIS Quick Access dengan pendekatan PRD + UX Skill. Pada tahap awal, repository disiapkan untuk memuat dokumen PRD, panduan UX Skill, instruksi agent, source code aplikasi pada direktori utama repository, dan hasil deployment.
 
 - **Repository PRD Only:** https://github.com/biidd/PRD-Only
 - **Repository PRD + UX Skill:** https://github.com/biidd/QRIS-Quick-Access-UX-Skill
-- **URL Prototipe:** Akan ditambahkan setelah implementasi dan deployment selesai.
+- **URL Prototipe:** Belum tersedia untuk repository ini; deployment akan dilakukan setelah pemeriksaan build dan penerapan UX Skill.
 
-Status build, deployment, dan pengujian untuk repository ini akan diperbarui setelah proses implementasi selesai.
+Source code dasar dari repository PRD Only telah disalin ke repository ini. Build, deployment, dan pengujian repository kedua belum dikonfirmasi dan akan dilakukan setelah penyesuaian UX.
 
 ### Batasan Implementasi
 
