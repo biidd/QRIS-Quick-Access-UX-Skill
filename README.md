@@ -148,7 +148,7 @@ Repository ini merupakan implementasi kedua dari QRIS Quick Access dengan pendek
 
 - **Repository PRD Only:** https://github.com/biidd/PRD-Only
 - **Repository PRD + UX Skill:** https://github.com/biidd/QRIS-Quick-Access-UX-Skill
-- **URL Prototipe (Deployment):** qrisquickaccessprduxskill.free.nf
+- **URL Prototipe (Deployment):** https://qrisquickaccessprduxskill.free.nf
 
 Proyek QRIS Quick Access (PRD + UX Skill) telah selesai dikembangkan dan berhasil di-deploy pada Vercel. Penerapan perbaikan UX Skill, pemeriksaan `npm run build` dan `npm run lint`, pengujian fungsional lokal (8 skenario), pengujian alur utama pada website online, pemeriksaan responsivitas mobile `360 × 640 px`, serta pengujian navigasi keyboard telah dilakukan.
 
