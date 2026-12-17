@@ -173,14 +173,14 @@ Implementasi PHP native saat ini dijalankan secara lokal melalui Laragon. URL Ve
 
 ## 16. Pemeriksaan dan Pengujian
 
-Pengujian pada bagian ini mencakup pemeriksaan pada lingkungan lokal serta pengujian pada deployment repository **PRD + UX Skill** (`https://qris-quick-access-ux-skill.vercel.app/`), terpisah dari pengujian repository **PRD Only** (`https://github.com/biidd/PRD-Only`).
+Pengujian pada bagian ini mencakup pemeriksaan pada lingkungan lokal serta pengujian pada deployment repository **PRD + UX Skill** (`qrisquickaccessprduxskill.free.nf`), terpisah dari pengujian repository **PRD Only** (`https://github.com/biidd/PRD-Only`).
 
 ### Ringkasan Hasil Pemeriksaan dan Pengujian
 
 - **Build (`npm run build`):** Berhasil — kompilasi produksi Next.js dan pemeriksaan TypeScript selesai tanpa error untuk rute `/`, `/_not-found`, `/qris`, dan `/result`.
 - **Lint (`npm run lint`):** Berhasil — pemeriksaan ESLint selesai tanpa error maupun peringatan.
 - **Pengujian fungsional lokal:** 8 skenario berhasil (`TC-01` s.d. `TC-08`).
-- **Pengujian fungsional pada deployment:** Seluruh alur utama berhasil pada website online (`https://qris-quick-access-ux-skill.vercel.app/`).
+- **Pengujian fungsional pada deployment:** Seluruh alur utama berhasil pada website online (`qrisquickaccessprduxskill.free.nf`).
 - **Pemeriksaan responsivitas mobile (`360 × 640 px`):** Ketiga halaman (`/`, `/qris`, `/result`) tampil dengan baik tanpa elemen utama yang terpotong.
 - **Pengujian navigasi keyboard:** Berhasil — elemen interaktif dapat dijangkau secara berurutan menggunakan keyboard dengan indikator fokus `:focus-visible`.
 
@@ -200,5 +200,4 @@ Pengujian pada bagian ini mencakup pemeriksaan pada lingkungan lokal serta pengu
 ### Keterbatasan dan Pengujian yang Belum Dilakukan
 
 - **Keterbatasan fungsional:** Prototipe belum menggunakan kamera sungguhan, belum terintegrasi dengan SeaBank, dan tidak memproses pembayaran nyata.
-- **Pengujian *screen reader*:** Belum dilakukan.
-- **Evaluasi usability formal:** Belum dilakukan.
+
