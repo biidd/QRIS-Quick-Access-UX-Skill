@@ -3,9 +3,11 @@
 **Jenis Proyek:** PRD + UX Skill  
 **Produk:** Prototipe Aplikasi Web  
 **Status:** Selesai dikembangkan dan berhasil di-deploy  
-**Framework:** Next.js  
-**Bahasa Pemrograman:** TypeScript  
-**Styling:** Tailwind CSS
+**Framework:** PHP (halaman PHP native)
+
+**Bahasa Pemrograman:** PHP dan JavaScript
+
+**Styling:** CSS hasil build Tailwind CSS (dipertahankan untuk menjaga tampilan UI)
 
 ## 1. Gambaran Umum Produk
 
@@ -126,12 +128,11 @@ Prototipe dianggap memenuhi kebutuhan fungsional apabila:
 
 ## 13. Teknologi yang Digunakan
 
-- Next.js
-- React
-- TypeScript
-- Tailwind CSS
+- PHP native untuk halaman `index.php`, `qris.php`, dan `result.php`.
+- JavaScript untuk validasi form PIN simulasi; alur pemindaian simulasi diproses oleh halaman PHP.
+- CSS hasil build Tailwind CSS yang sudah ada dan font lokal pada folder `assets/` untuk mempertahankan tampilan antarmuka.
 - Git dan GitHub
-- Vercel untuk deployment
+- Laragon/Apache atau server PHP untuk menjalankan versi lokal.
 
 ## 14. Dasar Penelitian dan Keterbatasan
 
@@ -150,6 +151,8 @@ Repository ini merupakan implementasi kedua dari QRIS Quick Access dengan pendek
 - **URL Prototipe (Deployment):** https://qris-quick-access-ux-skill.vercel.app/
 
 Proyek QRIS Quick Access (PRD + UX Skill) telah selesai dikembangkan dan berhasil di-deploy pada Vercel. Penerapan perbaikan UX Skill, pemeriksaan `npm run build` dan `npm run lint`, pengujian fungsional lokal (8 skenario), pengujian alur utama pada website online, pemeriksaan responsivitas mobile `360 × 640 px`, serta pengujian navigasi keyboard telah dilakukan.
+
+Implementasi PHP native saat ini dijalankan secara lokal melalui Laragon. URL Vercel di atas masih menunjuk pada deployment versi Next.js sebelumnya dan tidak diperbarui oleh konversi ini.
 
 ### Ringkasan Fitur Implementasi Terbaru
 

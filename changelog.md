@@ -2,6 +2,22 @@
 
 Seluruh perubahan penting pada proyek QRIS Quick Access versi PRD + UX Skill dicatat dalam file ini.
 
+## 0.6.0 - Pembersihan Sisa Next.js
+
+- Menghapus source halaman dan komponen Next.js lama beserta konfigurasi TypeScript, Next.js, ESLint, dan dependensi npm yang tidak lagi digunakan.
+- Menghapus folder hasil build `.next/`, `node_modules/`, serta aset SVG bawaan template yang tidak dipakai.
+- Mempertahankan CSS hasil build Tailwind CSS dan font lokal karena masih digunakan oleh halaman PHP.
+- Memperbarui aturan repository dan `.gitignore` agar sesuai dengan implementasi PHP native.
+
+## 0.5.0 - Konversi Halaman ke PHP
+
+- Mengganti halaman utama yang dijalankan lokal menjadi halaman PHP native: `index.php`, `qris.php`, dan `result.php`.
+- Menambahkan `includes/layout.php` untuk kerangka halaman, ikon, serta kartu ringkasan simulasi bersama.
+- Menambahkan `assets/app.js` untuk validasi dan umpan balik form PIN simulasi.
+- Mempertahankan kelas CSS, stylesheet hasil build, font lokal, teks, dan urutan elemen antarmuka agar tampilan tetap konsisten.
+- Pemindaian dan hasil tetap berupa simulasi; tidak mengakses kamera atau memproses transaksi nyata.
+- Memeriksa sintaks `index.php`, `qris.php`, `result.php`, dan `includes/layout.php` dengan PHP 8.3; seluruh file lolos pemeriksaan sintaks.
+
 ## 0.1.0 - Persiapan Repository
 
 - Membuat repository khusus untuk pendekatan PRD + UX Skill.
