@@ -1,4 +1,4 @@
-# UX Comparison - PRD Only dan PRD + UX Skill
+<img width="2200" height="1080" alt="Code_Generated_Image (1)" src="https://github.com/user-attachments/assets/955a9845-0835-4064-a7e9-4b295cc48438" /># UX Comparison - PRD Only dan PRD + UX Skill
 
 ## 1. Tujuan
 
@@ -33,6 +33,8 @@ Hasil ini merupakan evaluasi awal dengan jumlah responden terbatas. Hasil tidak 
 | Kenyamanan penggunaan secara keseluruhan | 3,33 | 3,67 |
 | **Rata-rata keseluruhan** | **3,11** | **3,67** |
 
+<img width="2200" height="1080" alt="Code_Generated_Image (1)" src="https://github.com/user-attachments/assets/dadef138-3c61-4b90-bb9a-b3ad2f9d3470" />
+
 ## 4. Perhitungan Rata-Rata
 
 Jumlah penilaian untuk setiap prototipe terdiri dari enam pernyataan yang dijawab oleh tiga responden, sehingga terdapat 18 nilai untuk setiap prototipe.
@@ -50,6 +52,8 @@ Nilai merupakan rata-rata deskriptif dari jawaban responden pada kuesioner.
 | R1 | 1,00 | 2,00 |
 | R2 | 4,17 | 5,00 |
 | R3 | 4,17 | 4,00 |
+
+<img width="2179" height="939" alt="Code_Generated_Image (2)" src="https://github.com/user-attachments/assets/c287869f-1848-4126-8f19-3cbff8717fc7" />
 
 Nilai per responden menunjukkan bahwa penilaian tidak seluruhnya seragam. R1 dan R2 memberikan nilai rata-rata lebih tinggi pada PRD + UX Skill, sedangkan R3 memberikan nilai rata-rata sedikit lebih tinggi pada PRD Only.
 
@@ -99,11 +103,10 @@ Berdasarkan rata-rata deskriptif kuesioner, prototipe PRD + UX Skill memperoleh 
 Temuan tersebut perlu dibaca secara hati-hati karena hanya melibatkan tiga responden. Hasil ini merupakan indikasi awal dari evaluasi prototipe, bukan bukti statistik atau generalisasi terhadap seluruh pengguna SeaBank.
 
 ## 11. Dokumen dan Bukti Pendukung
-
-Gunakan dokumen hasil kuesioner dan bukti pengujian yang telah disimpan sebagai sumber utama. Lampiran yang dapat dirujuk meliputi:
+Lampiran :
 - Laporan Hasil Kuesioner Pengujian UX.
 - Ekspor jawaban Google Forms.
 - PDF kuesioner.
 - Dokumentasi pengujian dan persetujuan responden.
 
-Jangan mengubah nilai, komentar, atau jumlah responden tanpa merujuk pada data asli.
+Link Gdrive: https://drive.google.com/drive/folders/14cs06faWNb-EZ2gXmlonwffdJuNTngbE?usp=drive_link
