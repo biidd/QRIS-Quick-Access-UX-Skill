@@ -1,4 +1,3 @@
-<img width="2200" height="1080" alt="Code_Generated_Image (1)" src="https://github.com/user-attachments/assets/955a9845-0835-4064-a7e9-4b295cc48438" /># UX Comparison - PRD Only dan PRD + UX Skill
 
 ## 1. Tujuan
 
