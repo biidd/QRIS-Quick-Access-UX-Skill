@@ -132,7 +132,7 @@ Prototipe dianggap memenuhi kebutuhan fungsional apabila:
 - JavaScript untuk validasi form PIN simulasi; alur pemindaian simulasi diproses oleh halaman PHP.
 - CSS hasil build Tailwind CSS yang sudah ada dan font lokal pada folder `assets/` untuk mempertahankan tampilan antarmuka.
 - Git dan GitHub
-- Laragon/Apache atau server PHP untuk menjalankan versi lokal.
+- InfinityFree untuk hosting versi online dan Laragon/Apache atau server PHP untuk menjalankan versi lokal.
 
 ## 14. Dasar Penelitian dan Keterbatasan
 
@@ -144,15 +144,15 @@ Pemindai dan hasil transaksi dalam aplikasi ini hanya berupa simulasi. Prototipe
 
 ## 15. Status Proyek
 
-Repository ini merupakan implementasi kedua dari QRIS Quick Access dengan pendekatan PRD + UX Skill (mengacu pada dokumen PRD ini, panduan UX pada `.agents/skills/ux-design/SKILL.md`, aturan implementasi pada `AGENTS.md`, dan riwayat perubahan pada `changelog.md`).
+Repository ini merupakan implementasi kedua QRIS Quick Access dengan pendekatan PRD + UX Skill. Pengembangan mengacu pada dokumen PRD ini, panduan UX pada `.agents/skills/ux-design/SKILL.md`, aturan implementasi pada `AGENTS.md`, dan riwayat perubahan pada `changelog.md`.
 
 - **Repository PRD Only:** https://github.com/biidd/PRD-Only
 - **Repository PRD + UX Skill:** https://github.com/biidd/QRIS-Quick-Access-UX-Skill
-- **URL Prototipe (Deployment):** https://qrisquickaccessprduxskill.free.nf
+- **URL Prototipe (Deployment PHP Native):** https://qrisquickaccessprduxskill.free.nf/
 
-Proyek QRIS Quick Access (PRD + UX Skill) telah selesai dikembangkan dan berhasil di-deploy pada Vercel. Penerapan perbaikan UX Skill, pemeriksaan `npm run build` dan `npm run lint`, pengujian fungsional lokal (8 skenario), pengujian alur utama pada website online, pemeriksaan responsivitas mobile `360 × 640 px`, serta pengujian navigasi keyboard telah dilakukan.
+Versi terbaru proyek menggunakan PHP Native dan telah berhasil di-deploy ke InfinityFree. Pengujian langsung pada website online telah dilakukan untuk alur utama, mulai dari halaman masuk, akses QRIS, simulasi pemindaian, tampilan informasi contoh, halaman hasil, hingga navigasi kembali.
 
-Implementasi PHP native saat ini dijalankan secara lokal melalui Laragon. URL Vercel di atas masih menunjuk pada deployment versi Next.js sebelumnya dan tidak diperbarui oleh konversi ini.
+Riwayat deployment Next.js pada Vercel merupakan bagian dari tahap pengembangan sebelumnya. Deployment tersebut bukan versi PHP Native yang saat ini digunakan.
 
 ### Ringkasan Fitur Implementasi Terbaru
 
@@ -173,31 +173,29 @@ Implementasi PHP native saat ini dijalankan secara lokal melalui Laragon. URL Ve
 
 ## 16. Pemeriksaan dan Pengujian
 
-Pengujian pada bagian ini mencakup pemeriksaan pada lingkungan lokal serta pengujian pada deployment repository **PRD + UX Skill** (`qrisquickaccessprduxskill.free.nf`), terpisah dari pengujian repository **PRD Only** (`https://github.com/biidd/PRD-Only`).
+Pengujian terbaru dilakukan pada deployment PHP Native di InfinityFree: https://qrisquickaccessprduxskill.free.nf/. Hasil berikut dicatat berdasarkan pemeriksaan langsung pada website setelah proses deployment.
 
-### Ringkasan Hasil Pemeriksaan dan Pengujian
+### Ringkasan Hasil Pengujian Online
 
-- **Build (`npm run build`):** Berhasil — kompilasi produksi Next.js dan pemeriksaan TypeScript selesai tanpa error untuk rute `/`, `/_not-found`, `/qris`, dan `/result`.
-- **Lint (`npm run lint`):** Berhasil — pemeriksaan ESLint selesai tanpa error maupun peringatan.
-- **Pengujian fungsional lokal:** 8 skenario berhasil (`TC-01` s.d. `TC-08`).
-- **Pengujian fungsional pada deployment:** Seluruh alur utama berhasil pada website online (`qrisquickaccessprduxskill.free.nf`).
-- **Pemeriksaan responsivitas mobile (`360 × 640 px`):** Ketiga halaman (`/`, `/qris`, `/result`) tampil dengan baik tanpa elemen utama yang terpotong.
-- **Pengujian navigasi keyboard:** Berhasil — elemen interaktif dapat dijangkau secara berurutan menggunakan keyboard dengan indikator fokus `:focus-visible`.
+| ID | Skenario Pengujian | Hasil Pengujian | Status |
+|---|---|---|---|
+| TC-01 | Membuka halaman utama | Halaman utama berhasil ditampilkan. | Berhasil |
+| TC-02 | Memilih tombol `Buka QRIS` | Halaman simulasi QRIS berhasil dibuka tanpa login atau PIN. | Berhasil |
+| TC-03 | Membuka halaman simulasi pemindaian | Halaman pemindai QRIS tampil dengan benar. | Berhasil |
+| TC-04 | Memilih tombol `Simulasikan Pemindaian` | Proses simulasi berhasil dijalankan. | Berhasil |
+| TC-05 | Memeriksa informasi hasil pemindaian | Informasi merchant contoh dan nominal Rp25.000 berhasil ditampilkan. | Berhasil |
+| TC-06 | Membuka halaman hasil | Halaman hasil menampilkan status `Berhasil (Simulasi)`. | Berhasil |
+| TC-07 | Menggunakan navigasi kembali | Tombol kembali berfungsi dan mengarahkan pengguna ke halaman awal. | Berhasil |
 
-### Pengujian Fungsional Lokal (8 Skenario)
+### Riwayat Pemeriksaan Versi Sebelumnya
 
-| ID | Skenario Pengujian | Hasil yang Diharapkan | Hasil Pengujian | Status |
-|---|---|---|---|---|
-| TC-01 | Membuka halaman masuk (`/`) | Halaman masuk tampil dengan identitas `QRIS Quick Access`, keterangan bukan aplikasi resmi SeaBank, dan tombol `Buka QRIS` terlihat tanpa login. | Sesuai yang diharapkan pada pemeriksaan lokal. | Berhasil |
-| TC-02 | Menguji form PIN simulasi pada halaman masuk | Form PIN memberikan umpan balik inline (`aria-live="polite"`) tanpa `alert()` dan tidak menghalangi akses QRIS. | Sesuai yang diharapkan pada pemeriksaan lokal. | Berhasil |
-| TC-03 | Memilih tombol `Buka QRIS` tanpa memasukkan PIN | Halaman **Simulasi Pemindai QRIS** (`/qris`) terbuka langsung dengan status **Kamera Nonaktif**. | Sesuai yang diharapkan pada pemeriksaan lokal. | Berhasil |
-| TC-04 | Memilih tombol `Simulasikan Pemindaian` | Status berubah menjadi `QRIS Simulasi Ditemukan` dan kartu `Informasi QRIS` berpenanda `Data Contoh (Simulasi)` menampilkan merchant dan nominal contoh. | Sesuai yang diharapkan pada pemeriksaan lokal. | Berhasil |
-| TC-05 | Memilih tombol `Simulasikan Ulang` pada `/qris` | Area pemindai kembali ke kondisi awal sebelum simulasi. | Sesuai yang diharapkan pada pemeriksaan lokal. | Berhasil |
-| TC-06 | Memilih tombol `Lanjutkan ke Ringkasan Simulasi` | Halaman hasil (`/result`) menampilkan kartu `Ringkasan Simulasi` dengan status `Berhasil (Simulasi)`. | Sesuai yang diharapkan pada pemeriksaan lokal. | Berhasil |
-| TC-07 | Memeriksa keterangan transaksi simulasi pada halaman hasil | Penjelasan bahwa tidak ada pembayaran, transfer, atau pemindahan dana sungguhan terlihat jelas. | Sesuai yang diharapkan pada pemeriksaan lokal. | Berhasil |
-| TC-08 | Menguji navigasi kembali antarhalaman | Tombol `Kembali` (`/qris` ke `/`), `Pemindai` (`/result` ke `/qris`), dan `Kembali ke Halaman Masuk` (`/result` ke `/`) berfungsi sesuai tujuan. | Sesuai yang diharapkan pada pemeriksaan lokal. | Berhasil |
+Pada tahap pengembangan Next.js sebelum konversi ke PHP Native, pernah dilakukan pemeriksaan `npm run build`, `npm run lint`, dan pengujian fungsional lokal. Hasil tersebut merupakan riwayat versi sebelumnya, bukan proses build atau lint untuk implementasi PHP Native.
 
-### Keterbatasan dan Pengujian yang Belum Dilakukan
+Pada tahap konversi PHP Native, sintaks file `index.php`, `qris.php`, `result.php`, dan `includes/layout.php` telah diperiksa menggunakan PHP 8.3 dan dinyatakan lolos pemeriksaan sintaks sebagaimana dicatat pada changelog versi 0.5.0.
 
-- **Keterbatasan fungsional:** Prototipe belum menggunakan kamera sungguhan, belum terintegrasi dengan SeaBank, dan tidak memproses pembayaran nyata.
+### Keterbatasan Pengujian
 
+- Pengujian online mencakup alur utama yang tercantum pada tabel di atas.
+- Pengujian kamera fisik tidak dilakukan karena pemindai hanya berupa simulasi dan kamera tidak diaktifkan.
+- Pengujian integrasi SeaBank, rekening bank, dan pembayaran QRIS sungguhan tidak dilakukan karena tidak termasuk ruang lingkup prototipe.
+- Pengujian formal usability dan audit aksesibilitas menyeluruh belum dilakukan.
